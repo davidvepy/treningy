@@ -18,7 +18,7 @@ const fs=require('fs'),assert=require('assert/strict'),{chromium,webkit}=require
  for(const width of [390,1280]){
   await page.setViewportSize({width,height:844});
   for(const w of plans){
-   await page.evaluate(async id=>{await startWorkout(id,state.workouts.find(w=>w.id===id));renderActive();},w.id);
+   await page.evaluate(async id=>{renderStrengthUnitEditor(id);const weightInput=document.querySelector('[data-plan-field="weight"]');weightInput.value='18.6';if(!weightInput.checkValidity())throw Error('Decimal plan load rejected');await startWorkout(id,state.workouts.find(w=>w.id===id));renderActive();},w.id);
    assert.equal(await page.locator('[data-ramp]').count(),w.payload.ramp.flatMap(g=>g.items).length);
    // First RAMP tick survives an offline reload using the local draft.
    await page.evaluate(()=>{testNetwork=false;});await page.locator('[data-ramp]').first().check();
@@ -26,6 +26,8 @@ const fs=require('fs'),assert=require('assert/strict'),{chromium,webkit}=require
    await page.evaluate(()=>{testNetwork=true;});
    for(const box of await page.locator('[data-ramp]').all())await box.check();
    assert.equal(await page.locator('.ramp-card').getAttribute('open'),null);await page.evaluate(()=>flushRampChecks());
+   // Decimal stack loads must remain valid in both editor and active set inputs.
+   await page.evaluate(async()=>{await saveSetField(nextIncompleteSet().set_id,'weight','18.6');renderActive();if(!document.querySelector('[data-set-field="weight"]').checkValidity())throw Error('Decimal load rejected by browser validation');});
    // Save one set, reload the whole page and confirm next set and rest persist.
    await page.evaluate(async()=>{const id=nextIncompleteSet().set_id;await saveSetField(id,'rir','2');await toggleSetComplete(id);if(!await flushWorkoutChanges())throw Error('Flush failed');});
    const expectedNext=await page.evaluate(()=>nextIncompleteSet().set_id),restBefore=await page.evaluate(()=>timerRemaining());db=await page.evaluate(()=>testDatabase);await page.reload();await install();await page.evaluate(()=>renderActive());assert.equal(await page.evaluate(()=>nextIncompleteSet().set_id),expectedNext);if(restBefore>0)assert(Math.abs((await page.evaluate(()=>timerRemaining()))-restBefore)<10);
