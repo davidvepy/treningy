@@ -10,6 +10,12 @@ Osobný mobilný tréningový denník s dátami v Supabase.
 - V ďalších nastaveniach cviku môžeš zapnúť návrhy zvýšenia váhy a určiť vlastný krok. Po tréningu zaznamenaj rezervu poslednej série (RIR); návrhy nájdeš v náhľade a prijímaš ich samostatne.
 - Série sa ukladajú najprv do zariadenia a odosielajú do databázy. Aktívny tréning zobrazuje stav uloženia. Nový tréning a načítanie stránky vyžadujú internet.
 
+## Hybridné tréningy
+
+Hybrid má celkový časovač, postupné bloky a samostatný intervalový časovač. Výkon sa ukladá v každom bloku do session snapshotu; lokálna fronta zachová aj offline zmeny. Čas v Zone 2 sa zapisuje podľa Garminu za konkrétny blok. Kondičnú históriu a týždenný počet tréningov zobrazuje Progres → Kondícia.
+
+`node tests/hybrid-flow.cjs` overí oba hybridy vrátane obnovenia stránky, časovačov a kalendára na syntetických dátach. `TEST_WEBKIT=1` prepína na WebKit.
+
 ## Overenie
 
 `node --test tests/*.test.cjs`

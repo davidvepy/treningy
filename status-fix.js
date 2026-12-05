@@ -15,6 +15,7 @@
     return `${y}-${m}-${day}`;
   }
   function dateForWeekDay(day){
+    if(typeof programDateForWeekDay==='function')return programDateForWeekDay(day);
     const now=new Date();
     const current=now.getDay();
     const mondayOffset=current===0?-6:1-current;
@@ -40,7 +41,8 @@
   window.renderWeekWorkout=function(w,scheduledDay){
     const p=safeJson(w.payload),type=p.type||'Tréning',date=dateForWeekDay(scheduledDay),attendance=activityAttendance(w.id,date);
     let right='';
-    if(p.type!=='Silový tréning') right=`<button class="week-status ${attendance?.status==='completed'?'done':''}" data-attendance="${h(w.id)}" data-attendance-date="${date}" aria-pressed="${attendance?.status==='completed'}">${attendance?.status==='completed'?'✓ Absolvoval':'Absolvoval'}</button>`;
+    if(p.recovery)right='<span class="week-status">VOĽNO</span>';
+    else if(p.type!=='Silový tréning'&&p.sessionType!=='hybrid') right=`<button class="week-status ${attendance?.status==='completed'?'done':''}" data-attendance="${h(w.id)}" data-attendance-date="${date}" aria-pressed="${attendance?.status==='completed'}">${attendance?.status==='completed'?'✓ Absolvoval':'Absolvoval'}</button>`;
     else if(attendance?.status==='completed') right='<span class="week-status done">✓ Absolvoval</span>';
     else if(attendance?.status==='skipped') right='<span class="week-status skipped">Neabsolvoval</span>';
     else right=`<button class="week-more" type="button" data-week-more="${h(w.id)}" data-week-date="${h(date)}" aria-label="Možnosti tréningu">•••</button>`;
@@ -50,11 +52,12 @@
   window.renderTraining=function(){
     const active=state.activeSession,today=new Date().getDay(),next=nextPlannedWorkout(),units=sortedWorkoutUnits();
     const order=[1,2,3,4,5,6,0],labels={1:'PO',2:'UT',3:'ST',4:'ŠT',5:'PI',6:'SO',0:'NE'};
+    const effective=safeJson(state.plan?.payload).programEffectiveFrom;
     const weekRows=order.map(day=>{
       const ws=units.filter(w=>workoutDays(w.payload).includes(day));
-      return `<div class="week-row ${day===today?'today':''}"><div class="week-day"><b>${labels[day]}</b>${day===today?'<span>DNES</span>':''}</div><div class="week-items">${ws.length?ws.map(w=>renderWeekWorkout(w,day)).join(''):`<div class="week-empty">${h(safeJson(state.plan?.payload).restDayNotes?.[day]||'Bez naplánovanej jednotky')}</div>`}</div></div>`;
+      return `<div class="week-row ${dateForWeekDay(day)===todayIso()?'today':''}"><div class="week-day"><b>${labels[day]}</b><small>${h(dateForWeekDay(day).slice(8))}.${h(dateForWeekDay(day).slice(5,7))}.</small>${dateForWeekDay(day)===todayIso()?'<span>DNES</span>':''}</div><div class="week-items">${ws.length?ws.map(w=>renderWeekWorkout(w,day)).join(''):`<div class="week-empty">${h(safeJson(state.plan?.payload).restDayNotes?.[day]||'Bez naplánovanej jednotky')}</div>`}</div></div>`;
     }).join('');
-    const content=`<header class="home-header"><h1>Tréning</h1></header><button class="start-workout" id="main-start">${active?'POKRAČOVAŤ V TRÉNINGU':'VYBRAŤ TRÉNING'}</button>${next&&!active?`<div class="today-line"><span>Najbližšie</span><b>${h(safeJson(next.w.payload).title||'')}</b></div>`:''}<div class="section-bar"><h2>TÝŽDENNÝ PLÁN</h2></div><div class="week-plan">${weekRows}</div><div class="section-bar"><h2>TRÉNINGOVÉ JEDNOTKY</h2></div><div class="unit-library">${units.map(renderUnitLibraryCard).join('')}</div>`;
+    const content=`<header class="home-header"><h1>Tréning</h1></header><button class="start-workout" id="main-start">${active?'POKRAČOVAŤ V TRÉNINGU':effective&&units.some(w=>workoutDays(w.payload).includes(today))?(units.find(w=>workoutDays(w.payload).includes(today))?.payload?.recovery?'DNEŠNÁ REGENERÁCIA':'DNEŠNÝ TRÉNING'):'VYBRAŤ TRÉNING'}</button>${next&&!active?`<div class="today-line"><span>Najbližšie</span><b>${h(safeJson(next.w.payload).title||'')}</b></div>`:''}${effective?`<p class="preview-hint">Program od ${h(isoDate(effective))}</p><p class="preview-hint">Tento týždeň: ${weekTrainingCount(state.sessions,programWeekStart())} dokončených tréningov / 5</p>`:''}<div class="section-bar"><h2>TÝŽDENNÝ PROGRAM</h2></div><div class="week-plan">${weekRows}</div><div class="section-bar"><h2>TRÉNINGOVÉ JEDNOTKY</h2></div><div class="unit-library">${units.map(renderUnitLibraryCard).join('')}</div>`;
     app.innerHTML=shell(content,'training');bindNav();
 
     document.getElementById('main-start').onclick=()=>{

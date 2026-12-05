@@ -241,6 +241,7 @@
     const s=state.sessions.find(x=>x.id===id);if(!s)return updateUrl('#/history');
     if(s.status!=='completed')return baseRenderSessionDetail(id);
     const p=safeJson(s.payload);
+    if(p.sessionType==='hybrid')return renderHybridHistory(s);
     if(p.sessionType==='routine')return renderRoutineCompleted(s);
     return renderStrengthCompleted(s);
   };
