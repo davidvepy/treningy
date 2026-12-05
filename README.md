@@ -12,7 +12,7 @@ Osobný mobilný tréningový denník s dátami v Supabase.
 
 ## Hybridné tréningy
 
-Hybrid má celkový časovač, postupné bloky a samostatný intervalový časovač. Výkon sa ukladá v každom bloku do session snapshotu; lokálna fronta zachová aj offline zmeny. Čas v Zone 2 sa zapisuje podľa Garminu za konkrétny blok. Kondičnú históriu a týždenný počet tréningov zobrazuje Progres → Kondícia.
+Hybrid V7 používa intervalový prehrávač s automatickými krokmi, potvrdením po presunoch a manuálnymi sériami. Pauza zastaví interval aj celkový čas. Dokončenie nevyžaduje výkonové polia: uloží jediný session záznam, zobrazí súhrn a pri výpadku siete čaká v lokálnej fronte na synchronizáciu. História starších hybridov zostáva čitateľná. Kondícia zobrazuje odpracované aeróbne intervaly podľa plánu, nie aktuálny tep ani meranú zónu.
 
 `node tests/hybrid-flow.cjs` overí oba hybridy vrátane obnovenia stránky, časovačov a kalendára na syntetických dátach. `TEST_WEBKIT=1` prepína na WebKit.
 
