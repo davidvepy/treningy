@@ -12,7 +12,7 @@ Osobný mobilný tréningový denník s dátami v Supabase.
 
 ## Hybridné tréningy
 
-Hybrid V7 používa intervalový prehrávač s automatickými krokmi, potvrdením po presunoch a manuálnymi sériami. Pauza zastaví interval aj celkový čas. Dokončenie nevyžaduje výkonové polia: uloží jediný session záznam, zobrazí súhrn a pri výpadku siete čaká v lokálnej fronte na synchronizáciu. História starších hybridov zostáva čitateľná. Kondícia zobrazuje odpracované aeróbne intervaly podľa plánu, nie aktuálny tep ani meranú zónu.
+Hybrid V8 oddeľuje jednoduchý prehľad, aktuálny živý krok a uložený výsledok. Ukončenie ponúka pokračovanie, dokončenie s uložením alebo potvrdené zrušenie bez histórie. Zrušenie zahodí draft výsledkov; offline značka zabráni obnoveniu zrušenej relácie a odstráni jej aktívny databázový riadok po pripojení. Pauza zastaví interval aj celkový čas. Dokončenie nevyžaduje výkonové polia a používa stále ten istý session riadok. História starších hybridov zostáva čitateľná. Kondícia zobrazuje odpracované aeróbne intervaly podľa plánu, nie aktuálny tep ani meranú zónu.
 
 `node tests/hybrid-flow.cjs` overí oba hybridy vrátane obnovenia stránky, časovačov a kalendára na syntetických dátach. `TEST_WEBKIT=1` prepína na WebKit.
 
