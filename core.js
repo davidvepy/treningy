@@ -1,7 +1,7 @@
 const SUPABASE_URL='https://nragtrsgbvrnmbwlowoi.supabase.co';
 const SUPABASE_KEY='sb_publishable_Y9GtqKdB0pD-KQItwiu4Mw_ANXeA1Da';
 const CLIENT_ID='david';
-const APP_VERSION='4.4.0';
+const APP_VERSION='4.5.0';
 const AUTH_STORAGE_KEY='sb-nragtrsgbvrnmbwlowoi-auth-token';
 
 function parseStoredSession(raw){
@@ -132,8 +132,9 @@ function bindNav(){document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=
 function loadTimer(){try{return JSON.parse(localStorage.getItem('training_rest_timer')||'null');}catch{return null;}}
 function persistTimer(){state.timer?localStorage.setItem('training_rest_timer',JSON.stringify(state.timer)):localStorage.removeItem('training_rest_timer');}
 function timerRemaining(){return state.timer?Math.max(0,Math.ceil((state.timer.endsAt-Date.now())/1000)):0;}
-function startRest(seconds,label){const s=Math.max(0,n(seconds,0));if(!s)return;state.timer={endsAt:Date.now()+s*1000,label};persistTimer();renderTimerOnly();ensureTimerTick();}
-function changeRest(delta){if(!state.timer)return;state.timer.endsAt=Math.max(Date.now(),state.timer.endsAt+delta*1000);persistTimer();renderTimerOnly();}
+function sessionRestLimit(){const cap=Number(state.activeSession?.payload?.maxRestSeconds);return Number.isFinite(cap)&&cap>0?cap:Infinity;}
+function startRest(seconds,label){const s=Math.min(sessionRestLimit(),Math.max(0,n(seconds,0)));if(!s)return;state.timer={endsAt:Date.now()+s*1000,label};persistTimer();renderTimerOnly();ensureTimerTick();}
+function changeRest(delta){if(!state.timer)return;state.timer.endsAt=Math.min(Date.now()+sessionRestLimit()*1000,Math.max(Date.now(),state.timer.endsAt+delta*1000));persistTimer();renderTimerOnly();}
 function skipRest(){state.timer=null;persistTimer();renderTimerOnly();}
 function ensureTimerTick(){clearInterval(state.timerTick);state.timerTick=setInterval(()=>{if(!state.timer)return clearInterval(state.timerTick);if(timerRemaining()<=0){try{navigator.vibrate?.([100,50,100]);}catch{}state.timer=null;persistTimer();}renderTimerOnly();},500);}
 function renderTimerOnly(){const bar=document.getElementById('timer-bar');if(!bar)return;if(!state.timer||timerRemaining()<=0){bar.classList.remove('on');return;}bar.classList.add('on');bar.querySelector('.timer-count').textContent=`${Math.floor(timerRemaining()/60)}:${String(timerRemaining()%60).padStart(2,'0')}`;const l=bar.querySelector('.timer-exercise');if(l)l.textContent=state.timer.label||'Pauza';}
