@@ -27,7 +27,7 @@ const fs=require('fs'),assert=require('assert/strict'),{chromium,webkit}=require
  async function fill(block,field,value,ex=null,index=null){let selector=`[data-hybrid-block="${block}"][data-hybrid-field="${field}"]`;if(ex)selector+=`[data-hybrid-ex="${ex}"][data-hybrid-index="${index}"]`;await page.locator(selector).fill(String(value));await page.locator(selector).press('Tab');}
  for(const [id,day]of [['HA','2026-12-08'],['HB','2026-12-10']]){
   await page.clock.setSystemTime(new Date(day+'T10:00:00+01:00'));
-  await page.evaluate(id=>renderWorkoutPreview(id),id);assert.equal(await page.locator('#hybrid-start').count(),1);await page.locator('#hybrid-start').click();await page.evaluate(()=>renderActive());
+  await page.evaluate(id=>renderWorkoutPreview(id),id);assert.equal(await page.locator('#hybrid-start').count(),1);if(id==='HA'){await page.evaluate(()=>{testNetwork=false;});await page.locator('#hybrid-start').click();assert.equal(await page.locator('#hybrid-start').isEnabled(),true);assert.equal(await page.evaluate(()=>state.activeSession),null);await page.evaluate(()=>{testNetwork=true;});}await page.locator('#hybrid-start').click();await page.evaluate(()=>renderActive());
   assert.equal(await page.locator('#hybrid-total-clock').innerText(),'45:00');
   let blocks=await page.evaluate(()=>state.activeSession.payload.blocks.map(b=>({id:b.id,kind:b.kind,durationSeconds:b.durationSeconds,zone2:b.zone2})));
   for(const [i,b]of blocks.entries()){
