@@ -1,3 +1,7 @@
+function supersetPosition(p={}){
+  const match=String(p.superset||'').match(/^SS([1-9]\d*)$/),order=Number(p.supersetOrder);
+  return match&&Number(match[1])<=26&&Number.isInteger(order)&&order>0?`${String.fromCharCode(64+Number(match[1]))}${order}`:'';
+}
 // A session owns its exercise snapshots; template changes never rewrite a running workout.
 function trainingBlocks(exercises){
   const blocks=[];
@@ -38,7 +42,7 @@ function renderTrainingBlocks(exercises,renderExercise){
   return trainingBlocks(exercises).map(block=>{
     const p=block.exercises[0]?.payload||{},title=block.kind==='superset'?block.key:block.kind==='core'?'CORE FINISHER':'SAMOSTATNÝ CVIK';
     const hint=block.kind==='superset'?`Striedaj cviky po sérii · presun 15–30 s · spoločná pauza ${p.roundRestSeconds??p.restSeconds??90} s. Zostávajúca nepárna séria sa dokončí samostatne.`:block.kind==='core'?'Záverečný blok · obe strany dokonči pred pauzou.':'';
-    return `<section class="training-block ${block.kind}" data-training-block="${h(block.key)}"><header><b>${h(title)}</b>${hint&&!state.activeSession?`<p>${h(hint)}</p>`:''}</header>${block.exercises.map((ex,i)=>renderExercise(ex,i)).join('')}</section>`;
+    return `<section class="training-block ${block.kind}" data-training-block="${h(block.key)}"><header><b>${h(title)}${block.kind==='superset'?` · ${block.exercises.map(ex=>h(supersetPosition(ex.payload))).filter(Boolean).join(' → ')}`:''}</b>${hint&&!state.activeSession?`<p>${h(hint)}</p>`:''}</header>${block.exercises.map((ex,i)=>renderExercise(ex,i)).join('')}</section>`;
   }).join('');
 }
 function weightLabel(p,weight){if(weight==null||weight==='')return 'Váhu nastavíš ty';return `${fmtNumber(weight)} kg${p.loadMode==='bodyweight'?' prídavná záťaž':''}`;}
@@ -58,6 +62,6 @@ function advanceWorkoutFocus(){
   const next=nextIncompleteSet();if(!next)return;
   requestAnimationFrame(()=>{const card=document.querySelector(`[data-exercise-card="${CSS.escape(next.exercise_id)}"]`);if(!card)return;const header=document.querySelector('.active-header'),timer=document.getElementById('timer-bar');card.style.scrollMarginTop=`${(header?.offsetHeight||66)+(timer?.classList.contains('on')?timer.offsetHeight:0)+12}px`;card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
 }
-function renderNextExercise(){const next=nextIncompleteSet();if(!next)return '<div class="next-execution">Všetky série sú hotové. Tréning môžeš dokončiť cez Možnosti.</div>';const ex=state.activeExercises.find(x=>x.id===next.exercise_id);return `<div class="next-execution"><b>Teraz: ${h(exerciseName(ex?.payload,ex?.exercise_key))}</b><span>${next.warmup?'Rozcvičovacia séria':`${next.block.startsWith('SS')?`${h(next.block)} · `:''}kolo ${next.round+1}/${next.rounds}`}${ex?.payload?.sides>1?' · obe strany pred presunom':''}</span></div>`;}
+function renderNextExercise(){const next=nextIncompleteSet();if(!next)return '<div class="next-execution">Všetky série sú hotové. Tréning môžeš dokončiť cez Možnosti.</div>';const ex=state.activeExercises.find(x=>x.id===next.exercise_id);return `<div class="next-execution"><b>Teraz: ${supersetPosition(ex?.payload)?`${h(supersetPosition(ex.payload))} · `:''}${h(exerciseName(ex?.payload,ex?.exercise_key))}</b><span>${next.warmup?'Rozcvičovacia séria':`${next.block.startsWith('SS')?`${h(next.block)} · `:''}kolo ${next.round+1}/${next.rounds}`}${ex?.payload?.sides>1?' · obe strany pred presunom':''}</span></div>`;}
 
 if(typeof window!=='undefined')window.setInterval(renderWorkoutClock,1000);

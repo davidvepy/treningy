@@ -1,0 +1,1009 @@
+[
+  {
+    "id": "A",
+    "fixtureOnly": true,
+    "payload": {
+      "title": "Tréning A",
+      "type": "Silový tréning",
+      "days": [
+        1
+      ],
+      "maxRestSeconds": 90,
+      "targetDurationSeconds": 3000,
+      "ramp": [
+        {
+          "code": "R",
+          "name": "Raise",
+          "items": [
+            {
+              "dose": "2 min",
+              "name": "Bicykel",
+              "reps": null,
+              "sets": 1,
+              "sides": 1,
+              "weight": null,
+              "seconds": 120,
+              "setType": "warmup",
+              "exerciseKey": "bike",
+              "countsTowardVolume": false
+            }
+          ]
+        },
+        {
+          "code": "A",
+          "name": "Activate",
+          "items": [
+            {
+              "dose": "Vlastná váha · 1×12",
+              "name": "Glute Bridge",
+              "reps": 12,
+              "sets": 1,
+              "sides": 1,
+              "weight": 0,
+              "setType": "warmup",
+              "exerciseKey": "glute-bridge",
+              "countsTowardVolume": false
+            },
+            {
+              "dose": "Vlastná váha · 1×10",
+              "name": "Scapular Push-Up",
+              "reps": 10,
+              "sets": 1,
+              "sides": 1,
+              "weight": 0,
+              "setType": "warmup",
+              "exerciseKey": "scapular-push-up",
+              "countsTowardVolume": false
+            }
+          ]
+        },
+        {
+          "code": "M",
+          "name": "Mobilize",
+          "items": [
+            {
+              "dose": "Vlastná váha · 1×5/strana",
+              "name": "Rotácie hrudníka na štyroch",
+              "reps": 5,
+              "sets": 1,
+              "sides": 2,
+              "weight": 0,
+              "seconds": null,
+              "setType": "warmup",
+              "exerciseKey": "quadruped-thoracic-rotation",
+              "countsTowardVolume": false
+            }
+          ]
+        },
+        {
+          "code": "P",
+          "name": "Potentiate",
+          "items": [
+            {
+              "dose": "10 kg · 1×10",
+              "name": "Tlaky DB na šikmej lavičke",
+              "reps": 10,
+              "sets": 1,
+              "sides": 1,
+              "weight": 10,
+              "setType": "warmup",
+              "exerciseKey": "low-incline-dumbbell-press",
+              "countsTowardVolume": false
+            },
+            {
+              "dose": "10 kg · 1×5",
+              "name": "Tlaky DB na šikmej lavičke",
+              "reps": 5,
+              "sets": 1,
+              "sides": 1,
+              "weight": 10,
+              "setType": "warmup",
+              "exerciseKey": "low-incline-dumbbell-press",
+              "countsTowardVolume": false
+            }
+          ]
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "press",
+        "exercise_key": "low-incline-dumbbell-press",
+        "ordinal": 1,
+        "payload": {
+          "name": "Tlaky DB na šikmej lavičke, 30°",
+          "sets": 4,
+          "sides": 1,
+          "repMax": 10,
+          "repMin": 8,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS1",
+          "loadCount": 2,
+          "restSeconds": 90,
+          "supersetOrder": 1,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 90,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 90,
+          "progressionEnabled": true,
+          "primary_muscle_group": "chest"
+        }
+      },
+      {
+        "id": "neutral-grip-pull-up",
+        "exercise_key": "neutral-grip-pull-up",
+        "ordinal": 2,
+        "payload": {
+          "name": "Zhyby neutrálnym úchopom",
+          "sets": 4,
+          "sides": 1,
+          "repMax": 8,
+          "repMin": 6,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 0,
+          "repUnit": "reps",
+          "loadMode": "bodyweight",
+          "superset": "SS1",
+          "loadCount": 1,
+          "restSeconds": 90,
+          "supersetOrder": 2,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 90,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 90,
+          "progressionEnabled": true,
+          "primary_muscle_group": "back"
+        }
+      },
+      {
+        "id": "dumbbell-reverse-lunge",
+        "exercise_key": "dumbbell-reverse-lunge",
+        "ordinal": 3,
+        "payload": {
+          "name": "Výpady dozadu s DB",
+          "sets": 3,
+          "sides": 2,
+          "repMax": 10,
+          "repMin": 8,
+          "rirMax": 2,
+          "rirMin": 2,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS2",
+          "loadCount": 2,
+          "restSeconds": 75,
+          "supersetOrder": 1,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 75,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 75,
+          "progressionEnabled": true,
+          "primary_muscle_group": "quads"
+        }
+      },
+      {
+        "id": "seated-dumbbell-lateral-raise",
+        "exercise_key": "seated-dumbbell-lateral-raise",
+        "ordinal": 4,
+        "payload": {
+          "name": "Upažovanie v sede",
+          "sets": 4,
+          "sides": 1,
+          "repMax": 18,
+          "repMin": 12,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS2",
+          "loadCount": 2,
+          "restSeconds": 75,
+          "supersetOrder": 2,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 60,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 75,
+          "progressionEnabled": true,
+          "primary_muscle_group": "side_delts"
+        }
+      },
+      {
+        "id": "cable-curl",
+        "exercise_key": "cable-curl",
+        "ordinal": 5,
+        "payload": {
+          "name": "Biceps na kladke",
+          "sets": 3,
+          "sides": 1,
+          "repMax": 10,
+          "repMin": 8,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS3",
+          "loadCount": 1,
+          "restSeconds": 60,
+          "supersetOrder": 1,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 60,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 60,
+          "progressionEnabled": true,
+          "primary_muscle_group": "biceps"
+        }
+      },
+      {
+        "id": "triceps",
+        "exercise_key": "rope-triceps-pushdown",
+        "ordinal": 6,
+        "payload": {
+          "name": "Triceps s lanom",
+          "sets": 3,
+          "sides": 1,
+          "repMax": 12,
+          "repMin": 10,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS3",
+          "loadCount": 1,
+          "restSeconds": 60,
+          "supersetOrder": 2,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 60,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 60,
+          "progressionEnabled": true,
+          "primary_muscle_group": "triceps"
+        }
+      },
+      {
+        "id": "dead-bug",
+        "exercise_key": "dead-bug",
+        "ordinal": 7,
+        "payload": {
+          "name": "Dead Bug",
+          "sets": 2,
+          "sides": 2,
+          "repMax": 10,
+          "repMin": 10,
+          "rirMax": null,
+          "rirMin": null,
+          "weight": 0,
+          "repUnit": "reps",
+          "loadMode": "bodyweight",
+          "superset": null,
+          "loadCount": 1,
+          "restSeconds": 30,
+          "supersetOrder": 0,
+          "trainingBlock": "core",
+          "soloRestSeconds": 30,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 30,
+          "progressionEnabled": false,
+          "primary_muscle_group": "core"
+        }
+      }
+    ]
+  },
+  {
+    "id": "B",
+    "fixtureOnly": true,
+    "payload": {
+      "title": "Tréning B",
+      "type": "Silový tréning",
+      "days": [
+        3
+      ],
+      "maxRestSeconds": 90,
+      "targetDurationSeconds": 3000,
+      "ramp": [
+        {
+          "code": "R",
+          "name": "Raise",
+          "items": [
+            {
+              "dose": "2 min",
+              "name": "Svižná chôdza",
+              "reps": null,
+              "sets": 1,
+              "sides": 1,
+              "weight": null,
+              "seconds": 120,
+              "setType": "warmup",
+              "exerciseKey": "walking",
+              "countsTowardVolume": false
+            }
+          ]
+        },
+        {
+          "code": "A",
+          "name": "Activate",
+          "items": [
+            {
+              "dose": "Vlastná váha · 1×12",
+              "name": "Glute Bridge",
+              "reps": 12,
+              "sets": 1,
+              "sides": 1,
+              "weight": 0,
+              "setType": "warmup",
+              "exerciseKey": "glute-bridge",
+              "countsTowardVolume": false
+            },
+            {
+              "dose": "Vlastná váha · 1×6/strana",
+              "name": "Bird Dog",
+              "reps": 6,
+              "sets": 1,
+              "sides": 2,
+              "weight": 0,
+              "seconds": null,
+              "setType": "warmup",
+              "exerciseKey": "bird-dog",
+              "countsTowardVolume": false
+            }
+          ]
+        },
+        {
+          "code": "P",
+          "name": "Potentiate",
+          "items": [
+            {
+              "dose": "Vlastná váha · 1×8",
+              "name": "Hip Hinge Drill",
+              "reps": 8,
+              "sets": 1,
+              "sides": 1,
+              "weight": 0,
+              "setType": "warmup",
+              "exerciseKey": "hip-hinge-drill",
+              "countsTowardVolume": false
+            },
+            {
+              "dose": "10 kg · 1×8",
+              "name": "RDL s činkou",
+              "reps": 8,
+              "sets": 1,
+              "sides": 1,
+              "weight": 10,
+              "setType": "warmup",
+              "exerciseKey": "romanian-deadlift",
+              "countsTowardVolume": false
+            },
+            {
+              "dose": "10 kg · 1×5",
+              "name": "RDL s činkou",
+              "reps": 5,
+              "sets": 1,
+              "sides": 1,
+              "weight": 10,
+              "setType": "warmup",
+              "exerciseKey": "romanian-deadlift",
+              "countsTowardVolume": false
+            }
+          ]
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "rdl",
+        "exercise_key": "romanian-deadlift",
+        "ordinal": 1,
+        "payload": {
+          "name": "Rumunský mŕtvy ťah",
+          "sets": 3,
+          "sides": 1,
+          "repMax": 10,
+          "repMin": 8,
+          "rirMax": 3,
+          "rirMin": 2,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": null,
+          "loadCount": 1,
+          "restSeconds": 90,
+          "supersetOrder": 0,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 90,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 90,
+          "progressionEnabled": true,
+          "primary_muscle_group": "hamstrings"
+        }
+      },
+      {
+        "id": "chest-supported-t-bar-row",
+        "exercise_key": "chest-supported-t-bar-row",
+        "ordinal": 2,
+        "payload": {
+          "name": "Lever Row · T-bar s oporou hrudníka",
+          "sets": 4,
+          "sides": 1,
+          "repMax": 10,
+          "repMin": 8,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS1",
+          "loadCount": 1,
+          "restSeconds": 90,
+          "supersetOrder": 1,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 90,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 90,
+          "progressionEnabled": true,
+          "primary_muscle_group": "back"
+        }
+      },
+      {
+        "id": "dumbbell-bench-press-neutral-grip",
+        "exercise_key": "dumbbell-bench-press-neutral-grip",
+        "ordinal": 3,
+        "payload": {
+          "name": "Tlaky DB na rovnej lavičke, neutrálny úchop",
+          "sets": 4,
+          "sides": 1,
+          "repMax": 10,
+          "repMin": 8,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS1",
+          "loadCount": 2,
+          "restSeconds": 90,
+          "supersetOrder": 2,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 90,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 90,
+          "progressionEnabled": true,
+          "primary_muscle_group": "chest"
+        }
+      },
+      {
+        "id": "barbell-hip-thrust",
+        "exercise_key": "machine-hip-thrust",
+        "ordinal": 4,
+        "payload": {
+          "name": "Hip Thrust na stroji",
+          "sets": 2,
+          "sides": 1,
+          "repMax": 12,
+          "repMin": 8,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS2",
+          "loadCount": 1,
+          "restSeconds": 75,
+          "supersetOrder": 1,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 75,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 75,
+          "progressionEnabled": true,
+          "primary_muscle_group": "glutes"
+        }
+      },
+      {
+        "id": "db-lateral",
+        "exercise_key": "dumbbell-lateral-raise",
+        "ordinal": 5,
+        "payload": {
+          "name": "Upažovanie v stoji",
+          "sets": 3,
+          "sides": 1,
+          "repMax": 15,
+          "repMin": 12,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS2",
+          "loadCount": 2,
+          "restSeconds": 75,
+          "supersetOrder": 2,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 60,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 75,
+          "progressionEnabled": true,
+          "primary_muscle_group": "side_delts"
+        }
+      },
+      {
+        "id": "hammer",
+        "exercise_key": "hammer-curl",
+        "ordinal": 6,
+        "payload": {
+          "name": "Kladivový biceps",
+          "sets": 3,
+          "sides": 1,
+          "repMax": 10,
+          "repMin": 8,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS3",
+          "loadCount": 2,
+          "restSeconds": 60,
+          "supersetOrder": 1,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 60,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 60,
+          "progressionEnabled": true,
+          "primary_muscle_group": "biceps"
+        }
+      },
+      {
+        "id": "straight-bar-triceps-pushdown",
+        "exercise_key": "straight-bar-triceps-pushdown",
+        "ordinal": 7,
+        "payload": {
+          "name": "Sťahovanie rovnej tyče na triceps",
+          "sets": 3,
+          "sides": 1,
+          "repMax": 12,
+          "repMin": 10,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS3",
+          "loadCount": 1,
+          "restSeconds": 60,
+          "supersetOrder": 2,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 60,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 60,
+          "progressionEnabled": true,
+          "primary_muscle_group": "triceps"
+        }
+      },
+      {
+        "id": "side-plank",
+        "exercise_key": "side-plank",
+        "ordinal": 8,
+        "payload": {
+          "name": "Bočný plank",
+          "sets": 2,
+          "sides": 2,
+          "repMax": 45,
+          "repMin": 45,
+          "rirMax": null,
+          "rirMin": null,
+          "weight": 0,
+          "repUnit": "seconds",
+          "loadMode": "bodyweight",
+          "superset": null,
+          "loadCount": 1,
+          "restSeconds": 30,
+          "supersetOrder": 0,
+          "trainingBlock": "core",
+          "soloRestSeconds": 30,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 30,
+          "progressionEnabled": false,
+          "primary_muscle_group": "core"
+        }
+      }
+    ]
+  },
+  {
+    "id": "C",
+    "fixtureOnly": true,
+    "payload": {
+      "title": "Tréning C",
+      "type": "Silový tréning",
+      "days": [
+        5
+      ],
+      "maxRestSeconds": 90,
+      "targetDurationSeconds": 3000,
+      "ramp": [
+        {
+          "code": "R",
+          "name": "Raise",
+          "items": [
+            {
+              "dose": "2 min",
+              "name": "Bicykel",
+              "reps": null,
+              "sets": 1,
+              "sides": 1,
+              "weight": null,
+              "seconds": 120,
+              "setType": "warmup",
+              "exerciseKey": "bike",
+              "countsTowardVolume": false
+            }
+          ]
+        },
+        {
+          "code": "A",
+          "name": "Activate",
+          "items": [
+            {
+              "dose": "10 kg · 1×15",
+              "name": "Face Pull",
+              "reps": 15,
+              "sets": 1,
+              "sides": 1,
+              "weight": 10,
+              "setType": "warmup",
+              "exerciseKey": "rope-face-pull",
+              "countsTowardVolume": false
+            },
+            {
+              "dose": "Vlastná váha · 1×10",
+              "name": "Glute Bridge",
+              "reps": 10,
+              "sets": 1,
+              "sides": 1,
+              "weight": 0,
+              "setType": "warmup",
+              "exerciseKey": "glute-bridge",
+              "countsTowardVolume": false
+            }
+          ]
+        },
+        {
+          "code": "M",
+          "name": "Mobilize",
+          "items": [
+            {
+              "dose": "Vlastná váha · 1×5/strana",
+              "name": "Rotácie hrudníka",
+              "reps": 5,
+              "sets": 1,
+              "sides": 2,
+              "weight": 0,
+              "seconds": null,
+              "setType": "warmup",
+              "exerciseKey": "quadruped-thoracic-rotation",
+              "countsTowardVolume": false
+            }
+          ]
+        },
+        {
+          "code": "P",
+          "name": "Potentiate",
+          "items": [
+            {
+              "dose": "10 kg · 1×10",
+              "name": "Tlaky DB na mierne šikmej lavičke",
+              "reps": 10,
+              "sets": 1,
+              "sides": 1,
+              "weight": 10,
+              "setType": "warmup",
+              "exerciseKey": "low-incline-dumbbell-press",
+              "countsTowardVolume": false
+            },
+            {
+              "dose": "10 kg · 1×5",
+              "name": "Tlaky DB na mierne šikmej lavičke",
+              "reps": 5,
+              "sets": 1,
+              "sides": 1,
+              "weight": 10,
+              "setType": "warmup",
+              "exerciseKey": "low-incline-dumbbell-press",
+              "countsTowardVolume": false
+            },
+            {
+              "dose": "10 kg · 1×8",
+              "name": "Sťahovanie hornej kladky",
+              "reps": 8,
+              "sets": 1,
+              "sides": 1,
+              "weight": 10,
+              "setType": "warmup",
+              "exerciseKey": "lat-pulldown",
+              "countsTowardVolume": false
+            }
+          ]
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "press",
+        "exercise_key": "low-incline-dumbbell-press",
+        "ordinal": 1,
+        "payload": {
+          "name": "Tlaky DB na šikmej lavičke, 15°",
+          "sets": 3,
+          "sides": 1,
+          "repMax": 12,
+          "repMin": 8,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS1",
+          "loadCount": 2,
+          "restSeconds": 90,
+          "supersetOrder": 1,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 90,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 90,
+          "progressionEnabled": true,
+          "primary_muscle_group": "chest"
+        }
+      },
+      {
+        "id": "underhand-cable-pulldown",
+        "exercise_key": "underhand-cable-pulldown",
+        "ordinal": 2,
+        "payload": {
+          "name": "Sťahovanie hornej kladky podhmatom",
+          "sets": 3,
+          "sides": 1,
+          "repMax": 10,
+          "repMin": 8,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS1",
+          "loadCount": 1,
+          "restSeconds": 90,
+          "supersetOrder": 2,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 90,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 90,
+          "progressionEnabled": true,
+          "primary_muscle_group": "back"
+        }
+      },
+      {
+        "id": "incline-dumbbell-fly",
+        "exercise_key": "incline-dumbbell-fly",
+        "ordinal": 3,
+        "payload": {
+          "name": "Rozpažovanie DB na mierne šikmej lavičke",
+          "sets": 2,
+          "sides": 1,
+          "repMax": 12,
+          "repMin": 10,
+          "rirMax": 2,
+          "rirMin": 2,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS2",
+          "loadCount": 2,
+          "restSeconds": 75,
+          "supersetOrder": 1,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 75,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 75,
+          "progressionEnabled": true,
+          "primary_muscle_group": "chest"
+        }
+      },
+      {
+        "id": "chest-row",
+        "exercise_key": "chest-supported-dumbbell-row",
+        "ordinal": 4,
+        "payload": {
+          "name": "Príťahy DB s oporou hrudníka",
+          "sets": 2,
+          "sides": 1,
+          "repMax": 12,
+          "repMin": 10,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS2",
+          "loadCount": 2,
+          "restSeconds": 75,
+          "supersetOrder": 2,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 75,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 75,
+          "progressionEnabled": true,
+          "primary_muscle_group": "back"
+        }
+      },
+      {
+        "id": "45-degree-back-extension",
+        "exercise_key": "45-degree-back-extension",
+        "ordinal": 5,
+        "payload": {
+          "name": "Hyperextenzie na 45° lavičke",
+          "sets": 2,
+          "sides": 1,
+          "repMax": 20,
+          "repMin": 15,
+          "rirMax": 2,
+          "rirMin": 2,
+          "weight": 0,
+          "repUnit": "reps",
+          "loadMode": "bodyweight",
+          "superset": "SS3",
+          "loadCount": 1,
+          "restSeconds": 60,
+          "supersetOrder": 1,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 60,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 60,
+          "progressionEnabled": true,
+          "primary_muscle_group": "hamstrings"
+        }
+      },
+      {
+        "id": "rope-face-pull",
+        "exercise_key": "rope-face-pull",
+        "ordinal": 6,
+        "payload": {
+          "name": "Face Pull",
+          "sets": 2,
+          "sides": 1,
+          "repMax": 16,
+          "repMin": 12,
+          "rirMax": 2,
+          "rirMin": 2,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS3",
+          "loadCount": 1,
+          "restSeconds": 60,
+          "supersetOrder": 2,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 60,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 60,
+          "progressionEnabled": true,
+          "primary_muscle_group": "rear_delts"
+        }
+      },
+      {
+        "id": "db-lateral",
+        "exercise_key": "dumbbell-lateral-raise",
+        "ordinal": 7,
+        "payload": {
+          "name": "Upažovanie v stoji",
+          "sets": 4,
+          "sides": 1,
+          "repMax": 15,
+          "repMin": 12,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS4",
+          "loadCount": 2,
+          "restSeconds": 75,
+          "supersetOrder": 1,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 60,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 75,
+          "progressionEnabled": true,
+          "primary_muscle_group": "side_delts"
+        }
+      },
+      {
+        "id": "incline-curl",
+        "exercise_key": "incline-dumbbell-curl",
+        "ordinal": 8,
+        "payload": {
+          "name": "Biceps na šikmej lavičke",
+          "sets": 3,
+          "sides": 1,
+          "repMax": 12,
+          "repMin": 10,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS4",
+          "loadCount": 2,
+          "restSeconds": 75,
+          "supersetOrder": 2,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 75,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 75,
+          "progressionEnabled": true,
+          "primary_muscle_group": "biceps"
+        }
+      },
+      {
+        "id": "overhead-triceps",
+        "exercise_key": "overhead-triceps-extension",
+        "ordinal": 9,
+        "payload": {
+          "name": "Tricepsová extenzia DB nad hlavou",
+          "sets": 3,
+          "sides": 1,
+          "repMax": 15,
+          "repMin": 10,
+          "rirMax": 2,
+          "rirMin": 1,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": "SS4",
+          "loadCount": 1,
+          "restSeconds": 75,
+          "supersetOrder": 3,
+          "trainingBlock": "strength",
+          "soloRestSeconds": 75,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 75,
+          "progressionEnabled": true,
+          "primary_muscle_group": "triceps"
+        }
+      },
+      {
+        "id": "pallof-press",
+        "exercise_key": "pallof-press",
+        "ordinal": 10,
+        "payload": {
+          "name": "Pallof Press",
+          "sets": 2,
+          "sides": 2,
+          "repMax": 10,
+          "repMin": 10,
+          "rirMax": null,
+          "rirMin": null,
+          "weight": 20,
+          "repUnit": "reps",
+          "loadMode": "external",
+          "superset": null,
+          "loadCount": 1,
+          "restSeconds": 30,
+          "supersetOrder": 0,
+          "trainingBlock": "core",
+          "soloRestSeconds": 30,
+          "requireAllSetRir": true,
+          "roundRestSeconds": 30,
+          "progressionEnabled": false,
+          "primary_muscle_group": "core"
+        }
+      }
+    ]
+  }
+]

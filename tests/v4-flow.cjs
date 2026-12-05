@@ -1,4 +1,4 @@
-const fs=require('fs'),assert=require('assert/strict'),{chromium,webkit}=require('playwright'),plans=require('./fixtures/abc-v4.json');
+const fs=require('fs'),assert=require('assert/strict'),{chromium,webkit}=require('playwright'),plans=require(process.env.TRAINING_FIXTURE||'./fixtures/abc-v4.json');
 (async()=>{
  const browser=process.env.TEST_WEBKIT?await webkit.launch({headless:true}):await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROME_PATH});
  // WebKit covers the Safari engine when installed; Chrome covers desktop and narrow iPhone layouts.
@@ -19,7 +19,7 @@ const fs=require('fs'),assert=require('assert/strict'),{chromium,webkit}=require
   await page.setViewportSize({width,height:844});
   for(const w of plans){
    await page.evaluate(async id=>{await startWorkout(id,state.workouts.find(w=>w.id===id));renderActive();},w.id);
-   assert.equal(await page.locator('[data-ramp]').count(),8);
+   assert.equal(await page.locator('[data-ramp]').count(),w.payload.ramp.flatMap(g=>g.items).length);
    // First RAMP tick survives an offline reload using the local draft.
    await page.evaluate(()=>{testNetwork=false;});await page.locator('[data-ramp]').first().check();
    db=await page.evaluate(()=>testDatabase);await page.reload();await install();await page.evaluate(()=>renderActive());assert.equal(await page.locator('[data-ramp]').first().isChecked(),true);
@@ -29,7 +29,7 @@ const fs=require('fs'),assert=require('assert/strict'),{chromium,webkit}=require
    // Save one set, reload the whole page and confirm next set and rest persist.
    await page.evaluate(async()=>{const id=nextIncompleteSet().set_id;await saveSetField(id,'rir','2');await toggleSetComplete(id);if(!await flushWorkoutChanges())throw Error('Flush failed');});
    const expectedNext=await page.evaluate(()=>nextIncompleteSet().set_id),restBefore=await page.evaluate(()=>timerRemaining());db=await page.evaluate(()=>testDatabase);await page.reload();await install();await page.evaluate(()=>renderActive());assert.equal(await page.evaluate(()=>nextIncompleteSet().set_id),expectedNext);if(restBefore>0)assert(Math.abs((await page.evaluate(()=>timerRemaining()))-restBefore)<10);
-   assert.equal(await page.locator('[data-ramp]:checked').count(),8);
+   assert.equal(await page.locator('[data-ramp]:checked').count(),w.payload.ramp.flatMap(g=>g.items).length);
    const steps=await page.evaluate(async()=>{let count=0;while(nextIncompleteSet()){const entry=nextIncompleteSet(),row=state.activeSets.find(s=>s.id===entry.set_id);await saveSetField(row.id,'rir','2');await toggleSetComplete(row.id);const expected=entry.roundEnd&&entry.round<entry.rounds-1?entry.restSeconds:0;if(expected===0&&state.timer)throw Error('Unexpected rest '+entry.set_id);if(expected>0&&Math.abs(timerRemaining()-expected)>1)throw Error('Wrong rest '+entry.set_id);skipRest();if(++count>200)throw Error('Loop');}if(!await flushWorkoutChanges())throw Error('Save failed');return count;});assert(steps>15);
    assert.equal(await page.evaluate(()=>state.timer),null);
    assert.equal(await page.evaluate(()=>sessionStats(state.activeSession.id).workingSets),w.exercises.reduce((sum,e)=>sum+e.payload.sets,0));
