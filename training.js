@@ -122,6 +122,7 @@ function renderRoutineCard(w){
 }
 
 function renderActive(){
+  if(typeof isHybridSession==='function'&&isHybridSession(state.activeSession))return renderHybridActive();
   const s=state.activeSession;if(!s)return updateUrl('#/training');
   const p={...safeJson(s.payload),rampChecks:rampChecksFor(s)},next=nextIncompleteSet();
   app.innerHTML=`<main class="active-page"><header class="active-header"><div><span>AKTÍVNY TRÉNING</span><b>${h(String(p.title||'Tréning').replace(/ ·.*$/,''))}</b></div><button id="finish-toggle">Možnosti</button></header>
@@ -185,7 +186,7 @@ async function completeRoutine(w){
 
 /* ===== v3.3.1 weekly home refinement ===== */
 function launchWorkoutUnit(w){if(w)updateUrl(`#/preview/${encodeURIComponent(w.id)}`);}
-function renderUnitLibraryCard(w){const p=safeJson(w.payload),isStrength=p.type==='Silový tréning',count=isStrength?templateExercises(w).length:(Array.isArray(p.after)?p.after.length:0);return `<button class="unit-library-card" data-unit-launch="${h(w.id)}"><div><span>${h(workoutDaysLabel(p))}</span><strong>${h(p.title||p.type||'Tréning')}</strong><small>${h([p.type,p.durationRange,count?`${count} ${isStrength?'cvikov':'bodov'}`:null].filter(Boolean).join(' · '))}</small></div><i>›</i></button>`;}
+function renderUnitLibraryCard(w){const p=safeJson(w.payload),isStrength=p.type==='Silový tréning',count=isStrength?templateExercises(w).length:(Array.isArray(p.blocks)?p.blocks.length:Array.isArray(p.after)?p.after.length:0);return `<button class="unit-library-card" data-unit-launch="${h(w.id)}"><div><span>${h(workoutDaysLabel(p))}</span><strong>${h(p.title||p.type||'Tréning')}</strong><small>${h([p.type,p.durationRange,count?`${count} ${isStrength?'cvikov':p.sessionType==='hybrid'?'blokov':'bodov'}`:null].filter(Boolean).join(' · '))}</small></div><i>›</i></button>`;}
 function missedWorkoutExisting(workoutId,date){
   return state.sessions.find(s=>s.recorded_date===date&&safeJson(s.payload).workoutId===workoutId&&['completed','skipped'].includes(s.status));
 }

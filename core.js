@@ -1,7 +1,7 @@
 const SUPABASE_URL='https://nragtrsgbvrnmbwlowoi.supabase.co';
 const SUPABASE_KEY='sb_publishable_Y9GtqKdB0pD-KQItwiu4Mw_ANXeA1Da';
 const CLIENT_ID='david';
-const APP_VERSION='4.5.0';
+const APP_VERSION='4.6.0';
 const AUTH_STORAGE_KEY='sb-nragtrsgbvrnmbwlowoi-auth-token';
 
 function parseStoredSession(raw){
@@ -182,7 +182,7 @@ async function loadCore(showLoading=true){
     state.plan=(plansR.data||[]).filter(p=>safeJson(p.payload).status==='active').sort((a,b)=>String(safeJson(b.payload).createdAt||'').localeCompare(String(safeJson(a.payload).createdAt||'')))[0]||null;
     state.volumeData=null;state.sessions=sessionsR.data||[];state.sessionExercises=(sessionExR.data||[]).filter(x=>validExerciseName(exerciseName(safeJson(x.payload),x.exercise_key)));state.sets=setsR.data||[];state.legacyLogs=(logsR.data||[]).filter(x=>validExerciseName(x.exercise_name));state.measurements=measureR.data||[];
     if(state.plan){const [wR,eR]=await Promise.all([supabase.from('trainer_hub_workouts').select('*').eq('owner_id',uid).eq('client_id',CLIENT_ID).eq('plan_id',state.plan.id).order('ordinal'),supabase.from('trainer_hub_workout_exercises').select('*').eq('owner_id',uid).eq('client_id',CLIENT_ID).eq('plan_id',state.plan.id).order('ordinal')]);if(wR.error)throw new Error(wR.error.message);if(eR.error)throw new Error(eR.error.message);state.workouts=wR.data||[];state.planExercises=(eR.data||[]).filter(x=>!safeJson(x.payload).templateArchived&&validExerciseName(exerciseName(safeJson(x.payload),x.exercise_key)));}else{state.workouts=[];state.planExercises=[];}
-    restoreQueuedSets();const active=state.sessions.find(s=>s.status==='active');setActive(active||null);state.loading=false;renderRoute();
+    restoreQueuedSets();if(typeof restoreHybridDrafts==='function')restoreHybridDrafts();const active=state.sessions.find(s=>s.status==='active');setActive(active||null);state.loading=false;renderRoute();
   }catch(e){console.error(e);state.loading=false;window.__showBootError(e.message||String(e));}
 }
 function setActive(s){state.activeSession=s;if(!s){state.activeExercises=[];state.activeSets=[];return;}state.activeExercises=state.sessionExercises.filter(x=>x.session_id===s.id&&!safeJson(x.payload).skippedInSession).sort((a,b)=>a.ordinal-b.ordinal);state.activeSets=state.sets.filter(x=>x.session_id===s.id&&state.activeExercises.some(e=>e.id===x.exercise_id)).sort((a,b)=>a.ordinal-b.ordinal);}

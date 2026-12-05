@@ -2,7 +2,7 @@
 const attendanceWrites=new Map();
 function activityAttendance(workoutId,date){return state.sessions.filter(s=>s.recorded_date===date&&safeJson(s.payload).workoutId===workoutId&&['completed','skipped'].includes(s.status)).sort((a,b)=>String(safeJson(b.payload).attendanceUpdatedAt||safeJson(b.payload).finishedAt||safeJson(b.payload).createdAt||'').localeCompare(String(safeJson(a.payload).attendanceUpdatedAt||safeJson(a.payload).finishedAt||safeJson(a.payload).createdAt||'')))[0]||null;}
 async function saveActivityAttendance(w,date,completed,details={}){
-  if(!w||safeJson(w.payload).type==='Silový tréning'||!/^\d{4}-\d{2}-\d{2}$/.test(date))return false;
+  if(!w||(safeJson(w.payload).type==='Silový tréning'||safeJson(w.payload).sessionType==='hybrid'||safeJson(w.payload).recovery)||!/^\d{4}-\d{2}-\d{2}$/.test(date))return false;
   const lock=`${state.user.id}:${w.id}:${date}`;if(attendanceWrites.has(lock))return attendanceWrites.get(lock);
   const task=(async()=>{
     const existing=activityAttendance(w.id,date),wp=safeJson(w.payload),now=new Date().toISOString(),id=existing?.id||`attendance-${date}-${w.id}`;
