@@ -12,9 +12,9 @@ Osobný mobilný tréningový denník s dátami v Supabase.
 
 ## Hybridné tréningy
 
-Hybrid V8 oddeľuje jednoduchý prehľad, aktuálny živý krok a uložený výsledok. Ukončenie ponúka pokračovanie, dokončenie s uložením alebo potvrdené zrušenie bez histórie. Zrušenie zahodí draft výsledkov; offline značka zabráni obnoveniu zrušenej relácie a odstráni jej aktívny databázový riadok po pripojení. Pauza zastaví interval aj celkový čas. Dokončenie nevyžaduje výkonové polia a používa stále ten istý session riadok. História starších hybridov zostáva čitateľná. Kondícia zobrazuje odpracované aeróbne intervaly podľa plánu, nie aktuálny tep ani meranú zónu.
+Hybrid V9 je ručný denník: Garmin riadi tréning, aplikácia zobrazuje aktivity a voliteľné výsledky bez časovačov, automatických prechodov alebo zvukov. Dokončenie uloží aj čiastočné údaje a vráti sa do týždenného programu. Potvrdené zrušenie zahodí draft bez histórie; offline značka zabráni jeho obnoveniu a po pripojení odstráni iba aktívny riadok. Progress zoskupuje vzdialenosti a záťaže podľa rovnakého protokolu. Staršie výsledky aj silové tréningy zostávajú zachované.
 
-`node tests/hybrid-flow.cjs` overí oba hybridy vrátane obnovenia stránky, časovačov a kalendára na syntetických dátach. `TEST_WEBKIT=1` prepína na WebKit.
+`node tests/hybrid-flow.cjs` overí oba hybridy vrátane obnovenia stránky, zahodenia, čiastočného uloženia a kalendára na syntetických dátach. `TEST_WEBKIT=1` prepína na WebKit.
 
 ## Overenie
 
