@@ -30,7 +30,18 @@ function suggestWorkoutWeight(exPayload,key){
   const working=prev.sets.filter(s=>(s.set_type||'working')!=='warmup'&&s.complete!==false&&n(s.weight,null)!==null).sort((a,b)=>n(a.ordinal,0)-n(b.ordinal,0));
   return n(working.at(-1)?.weight,planned);
 }
+function plannedSetTarget(payload,index){
+  const target=payload.setTargets?.[index];
+  if(!target||Date.parse(payload.weightUpdatedAt||0)>Date.parse(payload.setTargetsUpdatedAt||0))return null;
+  return target;
+}
+function setPrescriptionLabel(payload){
+  if(!payload.setTargets?.length||!plannedSetTarget(payload,0))return '';
+  return payload.setTargets.map((t,i)=>`${i+1}. ${t.weight==null?'':t.weight+' kg × '}${t.reps??payload.repMin}${payload.repsPerSide?'/strana':''}`).join(' · ');
+}
 function startingSetValues(payload,previous,index){
+  const target=plannedSetTarget(payload,index);
+  if(target)return {weight:target.weight===null?null:n(target.weight,n(payload.weight,null)),reps:n(target.reps,n(payload.repMin,8))};
   const prior=(previous?.sets||[]).filter(s=>(s.set_type||'working')==='working')[index];
   const updated=payload.weightUpdatedAt?new Date(payload.weightUpdatedAt).getTime():0;
   const priorTime=previous?.timestamp||(previous?.date?new Date(`${previous.date}T23:59:59`).getTime():0);
