@@ -23,3 +23,5 @@ Hybrid V9 je ručný denník: Garmin riadi tréning, aplikácia zobrazuje aktivi
 Pre kontrolu mobilného rozloženia a toku nainštaluj Playwright a spusti `node tests/mobile-layout.cjs`. PLAYWRIGHT_CHROME_PATH môže určiť existujúci prehliadač. Používajú sa syntetické dáta bez zápisu do produkcie.
 
 Obmedzenia a ďalšie smerovanie: [mobilný plán](docs/mobile-roadmap.md).
+
+Predpisy po pracovných sériách (`setTargets`) zachovávajú rozdielne váhy a opakovania pri štarte. Neskoršia ručná úprava váhy má prednosť. HYROX denník podporuje aj ťahanie sánok, prenášanie záťaže na ruku a voliteľné skutočné minúty pri časovom rozsahu; rozdielne zaznamenané trvania sa v grafe neporovnávajú. Historické snímky tréningov sa aktualizáciou šablóny nemenia.
