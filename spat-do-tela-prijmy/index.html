@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Späť do tela | Príjmový prehľad</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--ink:#22332c;--muted:#758278;--brand:#335c50;--brand2:#527b65;--bg:#f7f8f4;--card:#fff;--line:#e4e9e3;--sand:#ecdccb;--soft:#ecf3eb;--red:#a3544d;--r:19px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}a{color:inherit}button{cursor:pointer}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.03em}
+.hidden{display:none!important}.auth{max-width:430px;margin:10vh auto;background:white;border:1px solid var(--line);border-radius:24px;padding:38px;box-shadow:0 12px 50px #173a2910}
+.auth h1{font-size:35px;margin:14px 0}.auth p{color:var(--muted);margin:10px 0 25px}.auth label{display:block;color:#54645b;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 7px}.auth input{width:100%;padding:13px;border:1px solid #d5dfd6;border-radius:11px;background:#fcfdfc}.auth button{width:100%;padding:13px;margin-top:18px;border:0;border-radius:11px;background:var(--brand);color:white;font-weight:700}.auth button.alt{background:transparent;color:var(--brand);margin-top:5px;text-decoration:underline}#auth-msg{margin-top:15px;color:var(--red);font-size:13px;white-space:pre-wrap}
+.shell{max-width:1180px;margin:0 auto;padding:34px 30px 80px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;gap:12px}.brand{display:flex;align-items:center;gap:13px}.emblem{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--brand);color:#fff;font-family:Georgia,serif;font-size:25px}.brandstrong{font-size:12px;letter-spacing:.16em;font-weight:800}.brandhint{font-size:12px;color:var(--muted)}.mini{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;color:var(--brand);font-weight:600}.headline{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:27px}.eyebrow{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--brand2);text-transform:uppercase;margin-bottom:9px}.headline h1{font-size:clamp(34px,5vw,55px);line-height:1.04}.headline p{color:var(--muted);margin-top:9px;font-size:14px}.controls{display:flex;align-items:center;gap:9px}.controls select{padding:11px 16px;border:1px solid #cfddd1;border-radius:11px;background:#fff;color:var(--ink);font-weight:650;min-width:145px}.sync{border-radius:11px;padding:12px 16px;background:#edf2ed;color:#5a715f;font-size:12px;margin:0 0 23px}.sync.warning{background:#fff3e5;color:#8a6641}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.kpi{padding:23px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);min-height:170px}.kpi.primary{background:var(--brand);color:white}.klabel{font-size:12px;font-weight:650;letter-spacing:.02em;opacity:.73}.knum{font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,3.8vw,51px);line-height:1.15;letter-spacing:-.05em;margin:19px 0 6px;font-variant-numeric:tabular-nums}.ksub{font-size:12px;opacity:.7}.columns{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:16px}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;min-width:0}.panel h2{font-size:26px;margin-bottom:4px}.panel .hint{font-size:12px;color:var(--muted);margin-bottom:20px}.service{border-top:1px solid #e8eee8;padding:15px 0}.service:first-of-type{border-top:0}.svc-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.svc-name{font-weight:700}.svc-amount{font-weight:800}.svc-foot{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);margin-top:5px}.track{height:7px;border-radius:30px;background:#edf2ed;overflow:hidden;margin-top:12px}.track span{height:100%;display:block;background:var(--brand2);border-radius:30px}.months{display:flex;align-items:flex-end;gap:10px;height:160px;padding:4px 0 0}.barcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;height:100%;gap:7px}.bar{width:100%;max-width:64px;border-radius:8px 8px 3px 3px;background:#b8cdbb;min-height:3px;transition:height .3s}.barcol.chosen .bar{background:var(--brand)}.bar-value{font-size:11px;font-weight:700;white-space:nowrap}.bar-label{font-size:11px;color:var(--muted)}
+.tablepanel{margin-top:16px}.tblwrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:630px}th{text-align:left;color:#77867b;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:13px 10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #eff2ee;font-size:13px}tr:last-child td{border-bottom:0}td.money{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.chip{font-size:11px;border-radius:20px;background:#eaf1eb;color:var(--brand);padding:5px 10px;display:inline-block;font-weight:700}.chip.done{background:#e2eee8;color:#2c6548}.chip.cancel{background:#f9edeb;color:var(--red)}.foot{margin-top:17px;color:var(--muted);font-size:12px}.empty{padding:27px;color:var(--muted);text-align:center}.footer{margin-top:25px;font-size:12px;color:#8a978b}.loading{opacity:.55;pointer-events:none}
+@media(max-width:800px){.shell{padding:22px 15px 60px}.columns{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.kpi{min-height:142px}.knum{margin:12px 0}.panel{padding:18px}.head{margin-bottom:24px}.headline h1{font-size:37px}.auth{margin:5vh 14px;padding:25px}}
+</style></head>
+<body>
+<div id="auth" class="auth">
+<div class="brand"><div class="emblem">S</div><div><div class="brandstrong">SPÄŤ DO TELA</div><div class="brandhint">Súkromný príjmový prehľad</div></div></div>
+<h1>Príjmy pod kontrolou.</h1><p>Prihlás sa svojím účtom v trénerskej aplikácii. Údaje z rezervácií a platieb sú dostupné len po prihlásení.</p>
+<form id="login"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required placeholder="tvoj@email.sk"><label for="pass">Heslo</label><input id="pass" type="password" autocomplete="current-password" placeholder="Heslo"><button type="submit">Prihlásiť sa</button></form>
+<button id="magic" class="alt">Poslať jednorazový odkaz na e-mail</button><div id="auth-msg"></div>
+</div>
+<main id="dashboard" class="shell hidden">
+<header class="head"><div class="brand"><div class="emblem">S</div><div><div class="brandstrong">SPÄŤ DO TELA</div><div class="brandhint">Príjmový prehľad</div></div></div><div style="display:flex;gap:8px"><button class="mini" id="reload">Obnoviť</button><button class="mini" id="logout">Odhlásiť</button></div></header>
+<div class="headline"><div><div class="eyebrow">Práca, ktorú máš pred sebou</div><h1>Prehľad príjmov</h1><p>Rezervácie FIT a BDW, prijaté platby, Medball a náklady.</p></div><div class="controls"><select id="month" aria-label="Vybrať mesiac"></select></div></div>
+<div class="sync" id="sync"></div>
+<section class="kpis"><div class="kpi"><div class="klabel">Prijaté platby v mesiaci</div><div class="knum" id="received">0 €</div><div class="ksub">Medball + zaevidované úhrady FIT/BDW</div></div>
+<div class="kpi"><div class="klabel">Zostáva z rezervácií</div><div class="knum" id="waiting">0 €</div><div class="ksub">Nezaplatená hodnota aktívnych termínov FIT/BDW</div></div>
+<div class="kpi primary"><div class="klabel">Odhad po evidovaných nákladoch</div><div class="knum" id="forecast">0 €</div><div class="ksub" id="fcsub">Prijaté + očakávané − evidované náklady</div></div></section>
+<div class="columns"><section class="panel"><h2>Odkiaľ prídu peniaze</h2><p class="hint">Skutočné platby a hodnota ešte neuhradených rezervácií</p><div id="services"></div></section>
+<section class="panel"><h2>Výhľad po mesiacoch</h2><p class="hint">Odhad po evidovaných nákladoch v jednotlivých mesiacoch</p><div id="bars" class="months"></div></section></div>
+<section class="panel tablepanel"><h2>Rezervované termíny</h2><p class="hint" id="countLabel">Kalendár FIT / BDW</p><div class="tblwrap"><table><thead><tr><th>Dátum a čas</th><th>Klient</th><th>Služba</th><th>Stav</th><th style="text-align:right">Cena</th><th style="text-align:right">Zostáva</th></tr></thead><tbody id="bookingBody"></tbody></table></div></section>
+<p class="foot">Medball počíta doteraz prijaté platby. Budúce prihlasovania z Treneris zatiaľ nepredpovedá. Nezapočítané výdavky, dane a odvody nie sú súčasťou prognózy.</p>
+<footer class="footer">SPÄŤ DO TELA · Interný finančný prehľad</footer>
+</main>
+<noscript><div style="font:16px sans-serif;padding:20px">Na zobrazenie dashboardu potrebuješ povoliť JavaScript.</div></noscript>
+<script>
+window.addEventListener('error',function(e){
+  var m=document.getElementById('auth-msg');
+  if(m)m.textContent='Načítanie aplikácie zlyhalo: '+(e.message||'neznáma chyba')+'. Skús obnoviť stránku.';
+});
+window.addEventListener('unhandledrejection',function(e){
+  var m=document.getElementById('auth-msg');
+  if(m)m.textContent='Chyba spojenia: '+String(e.reason?.message||e.reason||'neznáma chyba');
+});
+/* Inline auth client: no external JavaScript required for sign-in or dashboard. */
+const URL='https://nragtrsgbvrnmbwlowoi.supabase.co';
+const KEY='sb_publishable_Y9GtqKdB0pD-KQItwiu4Mw_ANXeA1Da';
+const SESSION_KEY='sdt_private_revenue_session';
+let currentSession=null;
+function sessionRead(){
+  if(currentSession)return currentSession;
+  try {const saved=localStorage.getItem(SESSION_KEY);currentSession=saved?JSON.parse(saved):null;}
+  catch(e){currentSession=null}
+  return currentSession;
+}
+function sessionSave(v){
+  currentSession=v;
+  try{if(v)localStorage.setItem(SESSION_KEY,JSON.stringify(v));else localStorage.removeItem(SESSION_KEY)}
+  catch(e){}
+}
+async function authRequest(path,body,redirect){
+  const headers={'content-type':'application/json','apikey':KEY};
+  if(redirect)headers['X-Redirect-To']=redirect;
+  const response=await fetch(URL+'/auth/v1/'+path,{method:'POST',headers,body:JSON.stringify(body)});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.msg||result.error_description||result.message||result.error||'Prihlásenie sa nepodarilo.');
+  return result;
+}
+const sb={auth:{
+  getSession:async()=>{
+    let s=sessionRead();
+    if(s&&s.expires_at&&s.expires_at*1000<Date.now()+90000){
+      try{const fresh=await authRequest('token?grant_type=refresh_token',{refresh_token:s.refresh_token});s=fresh;sessionSave(s);}
+      catch(e){sessionSave(null);s=null;}
+    }
+    return {data:{session:s}};
+  },
+  signInWithPassword:async ({email,password})=>{
+    try{const s=await authRequest('token?grant_type=password',{email,password});sessionSave(s);return{data:{session:s},error:null}}
+    catch(e){return{data:null,error:e}}
+  },
+  signInWithOtp:async ({email,options})=>{
+    try{await authRequest('otp',{email,create_user:false},options?.emailRedirectTo);return{error:null}}
+    catch(e){return{error:e}}
+  },
+  signOut:async()=>{sessionSave(null);return{error:null}},
+  onAuthStateChange:()=>({data:{subscription:{unsubscribe:()=>{}}}})
+}};
+const base='https://nragtrsgbvrnmbwlowoi.supabase.co/functions/v1/spat-do-tela-prijmy';
+const $=id=>document.getElementById(id);
+let all=null,selected=null;
+function eur(x){return (Math.round(x/100)).toLocaleString('sk-SK')+' €'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const ym=date=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Bratislava',year:'numeric',month:'2-digit'}).format(new Date(date));
+const monthName=m=>{const [y,mo]=m.split('-').map(Number);return new Intl.DateTimeFormat('sk-SK',{month:'long',year:'numeric'}).format(new Date(y,mo-1,15))};
+const monthOfPaid=b=>(b.paid_on||ym(b.starts_at)).slice(0,7);
+const active=b=>b.calendar_status==='Potvrdené'&&!['Zrušené','Neprišiel'].includes(b.visit_status);
+const remain=b=>active(b)?Math.max(0,b.price_cents-b.paid_cents):0;
+function monthData(m){const bookings=all.bookings.filter(b=>ym(b.starts_at)===m);const mb=all.medball.find(x=>x.month===m)||{received_cents:0,expenses_cents:0,visits:0};const inc=all.bookings.filter(b=>monthOfPaid(b)===m);
+const received=mb.received_cents+inc.reduce((a,b)=>a+b.paid_cents,0);const waiting=bookings.reduce((a,b)=>a+remain(b),0);const booked=bookings.filter(active).reduce((a,b)=>a+b.price_cents,0);
+return {bookings,mb,received,waiting,booked,forecast:received+waiting-mb.expenses_cents,cost:mb.expenses_cents};}
+function serviceRows(m,d){const labels=[['FIT','Individuálne tréningy'],['BDW','Bodywork / dearmouring'],['MEDBALL','Skupinové tréningy']];const items=labels.map(([key,title])=>{if(key==='MEDBALL')return {title,received:d.mb.received_cents,unpaid:0,sub:d.mb.visits+' evidovaných účastí'};const people=d.bookings.filter(b=>b.service===key&&active(b));return {title,received:all.bookings.filter(b=>b.service===key&&monthOfPaid(b)===m).reduce((s,b)=>s+b.paid_cents,0),unpaid:people.reduce((s,b)=>s+remain(b),0),sub:people.length+' rezervovaných návštev'};});const max=Math.max(1,...items.map(x=>x.received+x.unpaid));$('services').innerHTML=items.map(x=>'<div class="service"><div class="svc-head"><span class="svc-name">'+esc(x.title)+'</span><span class="svc-amount">'+eur(x.received+x.unpaid)+'</span></div><div class="svc-foot"><span>'+esc(x.sub)+'</span><span>Prijaté '+eur(x.received)+' · Čaká '+eur(x.unpaid)+'</span></div><div class="track"><span style="width:'+Math.min(100,(x.received+x.unpaid)/max*100)+'%"></span></div></div>').join('');}
+function render(){if(!all||!selected)return;const d=monthData(selected);$('received').textContent=eur(d.received);$('waiting').textContent=eur(d.waiting);$('forecast').textContent=eur(d.forecast);$('fcsub').textContent='Po odpočítaní nákladov '+eur(d.cost)+' · bez dane';serviceRows(selected,d);
+const months=[...new Set(all.medball.map(x=>x.month).concat(all.bookings.map(b=>ym(b.starts_at))))].sort();let show=months.length<=7?months:months.filter(m=>Math.abs((+m.slice(0,4)*12 + +m.slice(5,7))-(+selected.slice(0,4)*12 + +selected.slice(5,7)))<=3);let max=Math.max(1,...show.map(m=>Math.max(0,monthData(m).forecast)));$('bars').innerHTML=show.map(m=>{const val=monthData(m).forecast;return '<div class="barcol '+(m===selected?'chosen':'')+'"><div class="bar-value">'+eur(val)+'</div><div class="bar" style="height:'+Math.max(3,Math.max(0,val)/max*106)+'px"></div><div class="bar-label">'+esc(m.slice(5,7))+'/'+esc(m.slice(2,4))+'</div></div>'}).join('');
+const sorted=d.bookings.slice().sort((a,b)=>a.starts_at.localeCompare(b.starts_at));$('countLabel').textContent=sorted.length+' evidovaných termínov, z toho '+sorted.filter(active).length+' aktívnych';
+$('bookingBody').innerHTML=sorted.length?sorted.map(b=>{const day=new Intl.DateTimeFormat('sk-SK',{timeZone:'Europe/Bratislava',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(b.starts_at));const canceled=!active(b),done=b.visit_status==='Prebehlo',chip=canceled?'cancel':done?'done':'';return '<tr><td>'+esc(day)+'</td><td>'+esc(b.client_name)+'</td><td>'+esc(b.service)+'</td><td><span class="chip '+chip+'">'+esc(canceled?'Zrušené':done?'Prebehlo':'Rezervované')+'</span></td><td class="money">'+eur(b.price_cents)+'</td><td class="money">'+eur(remain(b))+'</td></tr>'}).join(''):'<tr><td colspan="6"><div class="empty">Pre tento mesiac zatiaľ nemáš FIT/BDW rezervácie.</div></td></tr>';
+const st=all.synced;const ts=st?new Intl.DateTimeFormat('sk-SK',{timeZone:'Europe/Bratislava',dateStyle:'medium',timeStyle:'short'}).format(new Date(st.synced_at)):'neznáma';$('sync').className='sync'+(st?.source==='google_sheets_initial'?' warning':'');$('sync').textContent=st?.source==='google_sheets_initial'?'Úvodný import '+ts+'. Automatická hodinová synchronizácia bude aktívna po pripojení Google Apps Script.':'Posledná synchronizácia s Google dátami: '+ts+'. Po otvorení sa zobrazuje aktuálny stav databázy.';}
+async function load(){const {data:sessionData}=await sb.auth.getSession();if(!sessionData?.session){$('auth').classList.remove('hidden');$('dashboard').classList.add('hidden');return}
+$('auth').classList.add('hidden');$('dashboard').classList.remove('hidden');$('reload').textContent='Načítavam…';$('reload').disabled=true;
+try{const r=await fetch(base+'/api',{headers:{authorization:'Bearer '+sessionData.session.access_token}});const body=await r.json();if(!r.ok)throw Error(body.error||'Nepodarilo sa načítať údaje.');all=body;const months=[...new Set(all.medball.map(x=>x.month).concat(all.bookings.map(b=>ym(b.starts_at))))].sort();const current=ym(new Date().toISOString());if(!selected||!months.includes(selected))selected=months.includes(current)?current:months[months.length-1];$('month').innerHTML=months.map(m=>'<option value="'+m+'">'+esc(monthName(m))+'</option>').join('');$('month').value=selected;render()}catch(e){$('sync').className='sync warning';$('sync').textContent='Načítanie zlyhalo: '+e.message}finally{$('reload').disabled=false;$('reload').textContent='Obnoviť'}}
+$('month').onchange=e=>{selected=e.target.value;render()};$('reload').onclick=load;$('logout').onclick=async()=>{await sb.auth.signOut();$('dashboard').classList.add('hidden');$('auth').classList.remove('hidden')};
+$('login').onsubmit=async e=>{e.preventDefault();$('auth-msg').textContent='Prihlasujem…';const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value});if(error){$('auth-msg').textContent=error.message;return}$('auth-msg').textContent='';load()};
+$('magic').onclick=async()=>{const email=$('email').value.trim();if(!email){$('auth-msg').textContent='Najprv vyplň e-mail.';return}$('auth-msg').textContent='Odosielam prihlasovací odkaz…';const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});$('auth-msg').textContent=error?error.message:'Prihlasovací odkaz bol odoslaný. Ak sa nevrátiš na dashboard, treba pridať túto URL medzi povolené redirect adresy v Supabase Auth.'};
+sb.auth.onAuthStateChange((event)=>{if(event==='SIGNED_IN')setTimeout(load,0)});load();
+</script></body></html>
